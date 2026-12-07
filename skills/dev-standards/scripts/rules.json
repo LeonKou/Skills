@@ -1,0 +1,284 @@
+{
+  "version": "2.1.0",
+  "about": "dev-standards 门禁规则表。正则规则在本文件配置；新增 custom 行为需同步 check.py 与测试。level=error 会阻断（退出码 1），level=info 只提示。行尾写 dev-standards:ignore 可豁免当前行或下一行；豁免理由须登记，报告不代表该规则已验证。",
+  "rules": [
+    {"id": "API05", "level": "error", "types": ["api"], "desc": "匿名路由必须使用anonymous", "doc": "references/api-routing.md R6", "check": {"kind": "custom", "fn": "api_path", "mode": "anonymous"}},
+    {"id": "DB12", "level": "error", "types": ["sql"], "desc": "业务表必须带业务前缀；登记与冲突人工核对", "doc": "references/database-schema.md T10", "check": {"kind": "custom", "fn": "ddl_table", "mode": "table_prefix"}},
+    {
+      "id": "API01",
+      "level": "error",
+      "types": ["api"],
+      "desc": "路由命名段出现大写（驼峰）",
+      "doc": "references/api-routing.md R7",
+      "check": { "kind": "custom", "fn": "api_path", "mode": "camel" }
+    },
+    {
+      "id": "API02",
+      "level": "error",
+      "types": ["api"],
+      "desc": "路由命名段使用下划线",
+      "doc": "references/api-routing.md R7",
+      "check": { "kind": "custom", "fn": "api_path", "mode": "underscore" }
+    },
+    {
+      "id": "API03",
+      "level": "error",
+      "types": ["api"],
+      "desc": "路由中出现谓词段（add/get/update/delete/create/save/modify/query/remove）",
+      "doc": "references/api-routing.md M2",
+      "check": { "kind": "custom", "fn": "api_path", "mode": "predicate" }
+    },
+    {
+      "id": "API04",
+      "level": "error",
+      "types": ["api"],
+      "desc": "路由中用路径变量传业务参数",
+      "doc": "references/api-routing.md M4",
+      "check": { "kind": "custom", "fn": "api_path", "mode": "pathvar" }
+    },
+    {
+      "id": "RSP01",
+      "level": "error",
+      "types": ["java"],
+      "desc": "使用统一返回包装类（成功响应不应包 code/msg/data）",
+      "doc": "references/api-response.md S1",
+      "check": {
+        "kind": "regex",
+        "pattern": "\\b(Result|AjaxResult|ApiResult|CommonResult|Resp|R)\\.(success|ok)\\s*\\(",
+        "message": "成功响应必须直接返回业务对象，不得套统一返回包装类",
+        "suggest": "改为 return deviceService.get(id);（去掉 Result.success 外壳）"
+      }
+    },
+    {
+      "id": "RSP02",
+      "level": "info",
+      "types": ["go"],
+      "desc": "响应里手写 code 字段（成功响应不应包装）",
+      "doc": "references/api-response.md S1",
+      "check": {
+        "kind": "regex",
+        "pattern": "gin\\.H\\s*\\{\\s*\"code\"|Response\\s*\\{\\s*Code\\s*:",
+        "message": "成功响应直接 c.JSON(200, vo)，不要返回 {code,msg,data}",
+        "suggest": "改为 c.JSON(http.StatusOK, vo)"
+      }
+    },
+    {
+      "id": "RSP03",
+      "level": "info",
+      "types": ["node"],
+      "desc": "响应里手写 code 字段（成功响应不应包装）",
+      "doc": "references/api-response.md S1",
+      "check": {
+        "kind": "regex",
+        "pattern": "res\\.(json|send)\\s*\\(\\s*\\{\\s*code\\s*:|\\{\\s*code\\s*:\\s*200\\s*,\\s*msg\\s*:",
+        "message": "成功响应直接 res.json(vo)，不要返回 {code,msg,data}",
+        "suggest": "改为 res.status(200).json(vo)"
+      }
+    },
+    {
+      "id": "RSP04",
+      "level": "info",
+      "types": ["python"],
+      "desc": "响应体手写 code=0/200（成功响应不应包装）",
+      "doc": "references/api-response.md S1",
+      "check": {
+        "kind": "regex",
+        "pattern": "\\{[^}\\n]*[\"']code[\"']\\s*:\\s*(0|200)\\b",
+        "message": "成功响应直接 return vo，不要返回 {code:200, data:...}",
+        "suggest": "改为 return vo；无内容用 status_code=204"
+      }
+    },
+    {
+      "id": "RSP05",
+      "level": "error",
+      "types": ["api"],
+      "desc": "分页字段名不合规（rows/records）",
+      "doc": "references/api-response.md S4",
+      "check": {
+        "kind": "regex",
+        "pattern": "[\"'](rows|records)[\"']\\s*:",
+        "message": "分页字段固定为 pageIndex/pageSize/totalCount/totalPage/data",
+        "suggest": "rows→data，records→data，total→totalCount"
+      }
+    },
+    {
+      "id": "RSP06",
+      "level": "info",
+      "types": ["api"],
+      "desc": "分页字段用了下划线命名",
+      "doc": "references/api-response.md S4",
+      "check": {
+        "kind": "regex",
+        "pattern": "[\"'](page_index|page_size|total_count|total_page)[\"']\\s*:",
+        "message": "对外 JSON 字段应为小驼峰（内部变量可用下划线）",
+        "suggest": "page_index→pageIndex、total_count→totalCount"
+      }
+    },
+    {
+      "id": "DB01",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "金额/单价字段使用 float / double / decimal / numeric",
+      "doc": "references/time-money.md M1/M2",
+      "check": {
+        "kind": "regex",
+        "pattern": "(?i)`?\\b\\w*(amount|price|money|fee|cost|balance)\\w*`?\\s+(float|double|decimal|numeric)\\b",
+        "message": "金额、单价必须用 bigint 存最小货币单位整数（CNY=分），小数类型跨语言序列化行为不一致",
+        "suggest": "改成 bigint，并在 COMMENT 里写单位，如 `order_amount` bigint COMMENT '订单金额 单位:分'"
+      }
+    },
+    {
+      "id": "DB02",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "使用了外键",
+      "doc": "references/database-index-sql.md Q5",
+      "check": {
+        "kind": "regex",
+        "pattern": "(?i)\\bforeign\\s+key\\b",
+        "message": "禁用外键与级联，外键关系在应用层维护",
+        "suggest": "去掉 FOREIGN KEY 约束，改为应用层校验 + 普通索引"
+      }
+    },
+    {
+      "id": "DB03",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "索引命名缺少 pk_/uk_/idx_ 前缀",
+      "doc": "references/database-schema.md T9",
+      "check": {
+        "kind": "regex",
+        "flags": "MULTILINE|IGNORECASE",
+        "pattern": "^\\s*(?:unique\\s+)?(?:key|index)\\s+`(?!(?:pk_|uk_|idx_))([A-Za-z0-9_]+)`",
+        "message": "索引命名必须 pk_字段名 / uk_字段名 / idx_字段名",
+        "suggest": "如 idx_device_code"
+      }
+    },
+    {
+      "id": "DB04",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "建表缺少必备字段（id / create_time / update_time）",
+      "doc": "references/database-schema.md T8",
+      "check": { "kind": "custom", "fn": "ddl_table", "mode": "required_columns" }
+    },
+    {
+      "id": "DB05",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "布尔字段缺少 is_ 前缀",
+      "doc": "references/database-schema.md T3",
+      "check": { "kind": "custom", "fn": "ddl_table", "mode": "bool_prefix" }
+    },
+    {
+      "id": "DB06",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "主键类型不是 binary(16)",
+      "doc": "references/database-schema.md 主键章节",
+      "check": { "kind": "custom", "fn": "ddl_table", "mode": "pk_type" }
+    },
+    {
+      "id": "DB07",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "使用旧版审计字段命名 gmt_create/gmt_modified",
+      "doc": "references/database-schema.md T8",
+      "check": {
+        "kind": "regex",
+        "pattern": "(?i)\\bgmt_(create|modified)\\b",
+        "message": "审计字段统一为 create_time / update_time",
+        "suggest": "gmt_create→create_time、gmt_modified→update_time"
+      }
+    },
+    {
+      "id": "DB08",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "使用 select *",
+      "doc": "references/database-index-sql.md Q11",
+      "check": {
+        "kind": "regex",
+        "pattern": "(?i)\\bselect\\s+\\*",
+        "message": "禁止 select *，显式列出字段",
+        "suggest": "改成 select id, device_name, device_status ..."
+      }
+    },
+    {
+      "id": "DB10",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "时间字段使用 datetime / timestamp / date 类型或 CURRENT_TIMESTAMP 默认值",
+      "doc": "references/time-money.md T1/T2",
+      "check": {
+        "kind": "regex",
+        "pattern": "(?im)^\\s*`?(?!(?:select|insert|update|delete|from|where|and|or|set|values|order|group|having|limit|on|join|as|by|primary|key|unique|constraint|engine|default|comment)\\b)(\\w+)`?\\s+(datetime|timestamp|date|year)\\b|\\bcurrent_timestamp\\b",
+        "message": "时间一律存 UTC 毫秒时间戳，类型 bigint；datetime/timestamp 带会话时区，跨库迁移会改语义",
+        "suggest": "改成 bigint，如 `create_time` bigint NOT NULL COMMENT '创建时间 UTC毫秒'"
+      }
+    },
+    {
+      "id": "DB09",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "UPDATE/DELETE 缺少 WHERE 条件",
+      "doc": "references/database-index-sql.md Q12",
+      "check": { "kind": "custom", "fn": "dml_no_where" }
+    },
+    {
+      "id": "DB11",
+      "level": "error",
+      "types": ["sql"],
+      "desc": "金额/单价字段类型不是 bigint（最小货币单位整数）",
+      "doc": "references/time-money.md M2",
+      "check": {
+        "kind": "regex",
+        "pattern": "(?i)`?\\b\\w*(amount|price|money|fee|cost|balance)\\w*`?\\s+(?!(?:bigint)\\b)(int|tinyint|smallint|mediumint|varchar|char)\\b",
+        "message": "金额字段类型必须是 bigint（最小货币单位整数），int 存分会在大额时溢出",
+        "suggest": "改成 bigint 并在 COMMENT 写单位"
+      }
+    },
+    {
+      "id": "MW01",
+      "level": "error",
+      "types": ["yml"],
+      "desc": "中间件配置块里的连接信息是字面量（未用 ${环境变量:默认值} 占位）",
+      "doc": "references/config-middleware.md C1",
+      "check": { "kind": "custom", "fn": "yml_middleware", "mode": "literal" }
+    },
+    {
+      "id": "MW02",
+      "level": "error",
+      "types": ["yml", "java"],
+      "desc": "JDBC URL 写死主机地址",
+      "doc": "references/config-middleware.md C2",
+      "check": {
+        "kind": "regex",
+        "pattern": "(?i)jdbc:[a-z0-9_-]+://(?!\\$\\{)(localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|\\d{1,3}(?:\\.\\d{1,3}){3}|tdengine|postgres|dm|redis|redis-prst|rabbitmq|minio)\\b",
+        "message": "JDBC URL 写死了主机地址，连接信息必须走环境变量",
+        "suggest": "改为 jdbc:<驱动>://${DB_ENDPOINT:ip:port}/库名 形式（达梦集群节点用逗号分隔）"
+      }
+    },
+    {
+      "id": "MW03",
+      "level": "error",
+      "types": ["yml", "java", "node", "python", "go"],
+      "desc": "使用旧命名的数据库环境变量（PG_DB_*）",
+      "doc": "references/config-middleware.md C6",
+      "check": {
+        "kind": "regex",
+        "pattern": "\\bPG_DB_(?:ENDPOINT|USER_NAME|USERNAME|PWD|PASSWORD)\\b",
+        "message": "旧命名 PG_DB_* 已统一为 DB_*，变量名是跨语言契约",
+        "suggest": "PG_DB_ENDPOINT→DB_ENDPOINT、PG_DB_USER_NAME→DB_USERNAME、PG_DB_PWD→DB_PASSWORD"
+      }
+    },
+    {
+      "id": "MW04",
+      "level": "info",
+      "types": ["yml"],
+      "desc": "spring.datasource 下的数据源命名不符合「类型前缀_库名」",
+      "doc": "references/config-middleware.md C5",
+      "check": { "kind": "custom", "fn": "yml_middleware", "mode": "ds_name" }
+    }
+  ]
+}

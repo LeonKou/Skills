@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "capabilities": ["规范检索与静态检查", "项目文件写入与恢复"],
+  "dependencies": [
+    {
+      "id": "python-runtime", "type": "runtime", "required": true, "auth_type": "none",
+      "capabilities": ["规范检索与静态检查", "项目文件写入与恢复"],
+      "checks": [{"id": "python-version", "type": "python", "required": true, "min_version": "3.7"}],
+      "setup": {"official_home_url": "https://www.python.org/", "official_docs_url": "https://docs.python.org/3/", "steps": ["本清单全部setup.verified_at仅为本地源码要求核对日期，官方页面联网核验与目标脚本执行均未进行", "环境检查--capability与顶层capabilities两选完全一致，输出ready/partial/needs_setup/unavailable及limitations/recovery；权限观察不能证明实际写入成功", "由用户准备 Python 3.7+；不自动安装", "确认脚本预检、具体命令和隔离条件后再运行"], "verify": "检查解释器版本；静态检查不等于执行授权", "security": "仅标准库，不读取真实凭据，不安装第三方包", "verified_at": "2026-11-02", "applies_to_version": "Python >=3.7；清单为源码要求，未运行验证"},
+      "degradation": [
+        {"capability": "规范检索与静态检查", "trigger": "Python缺失或执行未授权", "fallback": "使用平台文件读取和内容搜索，人工比对规则", "user_input": "提供目标代码与需求", "limitations": "不得声称门禁通过", "evidence_label": "未验证", "recovery": "准备解释器并取得具体执行授权", "stop_condition": "未授权时停止脚本执行"},
+        {"capability": "项目文件写入与恢复", "trigger": "Python缺失或执行未授权", "fallback": "仅展示写入计划与恢复清单", "user_input": "确认项目根和文件清单", "limitations": "不写入、不恢复", "evidence_label": "未验证", "recovery": "准备解释器并单独确认命令", "stop_condition": "解释器或授权缺失时停止写入"}
+      ]
+    },
+    {
+      "id": "workspace-permission", "type": "permission", "required": true, "auth_type": "none",
+      "capabilities": ["项目文件写入与恢复"],
+      "checks": [{"id": "workspace-directory", "type": "file", "required": true, "path": "."}],
+      "setup": {"official_home_url": "https://docs.python.org/3/", "official_docs_url": "https://docs.python.org/3/library/os.html", "steps": ["由用户指定项目根并授权具体文件", "只读检查访问权限和路径链，不通过试写验证"], "verify": "权限静态观察仅供参考；真实写入仍可失败", "security": "拒绝项目外、规则来源、链接和重解析点；不要求管理员权限", "verified_at": "2026-11-02", "applies_to_version": "dev-standards 2.1.0；只读权限观察不替代真实写入核验；前端依赖按 target_frontend_requirements 条件启用"},
+      "degradation": [{"capability": "项目文件写入与恢复", "trigger": "权限不足或写入边界不安全", "fallback": "只输出计划和待用户处理事项", "user_input": "选择普通工作区并确认权限", "limitations": "不能通过提权或修改外部配置规避", "evidence_label": "未验证", "recovery": "由用户修正工作区权限后重新检查", "stop_condition": "边界不安全即停止，不部分绕过"}]
+    }
+  ],
+  "target_frontend_requirements": {
+    "scope": "仅开发或验收目标前端时启用；规范阅读与Python检查不依赖浏览器或Node",
+    "build": "Buildless HTML/CSS/原生JavaScript ES Modules，无业务打包步骤",
+    "browser": "支持ES Modules、Web Components及同源iframe的现代浏览器；须实际交互验收",
+    "http": "HTTP静态服务，禁止使用file协议作为验收依据",
+    "components": "固定版本Web Awesome dist-cdn发行资源；按原目录自托管，核对许可及资源完整性",
+    "locale": "服务端或前置层提供Accept-Language；缺失时明确降级；默认语言由项目显式配置",
+    "date_only": "项目显式声明日期锚点；未声明拒绝进行有歧义的日期转换",
+    "degradation": "缺浏览器、HTTP或发行资源时只做静态核对，不声称前端交互验收通过"
+  },
+  "functional_degradations": [
+    {"capability": "规范检索与静态检查", "trigger": "脚本被预检阻断或抽取能力不覆盖", "fallback": "原生读取搜索并逐条人工比对", "user_input": "明确目标文件", "limitations": "不得把未发现当成通过", "evidence_label": "未验证", "recovery": "补足证据并另行确认执行", "stop_condition": "无法确定时报告无法判断"},
+    {"capability": "项目文件写入与恢复", "trigger": "预演未确认、清单损坏或路径不安全", "fallback": "保留现状，只报告拒绝原因", "user_input": "确认路径和恢复范围", "limitations": "恢复不是全目录事务，不承诺抵御恶意并发目录置换", "evidence_label": "未验证", "recovery": "排除并发写入并重新检查所有计划", "stop_condition": "大小或hash不符即停止恢复"}
+  ]
+}
