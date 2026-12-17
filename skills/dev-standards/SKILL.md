@@ -1,8 +1,8 @@
 ---
 name: dev-standards
-version: 2.1.0
+version: 2.2.0
 agent_created: true
-description: 团队开发规范的生成约束与合规审查。用于新增、修改或审查 HTTP 路由、响应和分页，数据库表字段、索引与 SQL，中间件环境变量，日期时间与金额契约，以及前后端 URL、实体与表结构对齐。前端任务覆盖 Buildless、Web Awesome、页面级工程目录、母版页与同源 iframe、SDK/CSS 注入、多语言 locale 与 RTL；后端支持 Java、Go、Node.js、Python。用户即使未说“规范”，涉及上述设计或代码改动也应使用。不用于纯概念问答、通用算法、性能压测或部署运维。
+description: 团队开发规范的生成约束与合规审查。用于新增、修改或审查 HTTP 路由、响应和分页，数据库表字段、索引与 SQL，中间件环境变量，日期时间与金额契约，以及前后端 URL、实体与表结构对齐。前端任务覆盖产品路径前缀、页面级目录、母版与同源 iframe、通信 SDK、语言/主题/动效/字体/交互资源包、多语言 locale 与 RTL，新建前端按 F1 二选一，不指定 UI 风格；后端支持 Java、Go、Node.js、Python。用户即使未说“规范”，涉及上述设计或代码改动也应使用。不用于纯概念问答、通用算法、性能压测或部署运维。
 ---
 
 # 开发规范
@@ -29,7 +29,7 @@ description: 团队开发规范的生成约束与合规审查。用于新增、�
 | 索引、查询、分页 SQL、ORM 条件、更新或删除语句 | [索引与 SQL](references/database-index-sql.md) | 索引、查询与写入约束 |
 | Redis、消息队列、对象存储、关系库连接、环境变量、数据源命名 | [中间件配置](references/config-middleware.md) | 注入与连接配置 |
 | 日期、时间戳、时区、区间、金额、币种、费率、舍入 | [时间与金额](references/time-money.md) | 单位、传输、存储与显示 |
-| 前端页面、目录、Buildless、Web Awesome、母版、iframe、注入、locale、RTL | [前端](references/frontend-presentation.md) | F1–F7：技术、目录、通信、多语言与时间 |
+| 页面路径、产品前缀、页面目录、母版、iframe、SDK、资源包、locale、RTL | [前端](references/frontend-presentation.md) | F1–F7：边界、目录、网关路径、通信、资源包、多语言与时间 |
 | 前后端 URL 联调、实体与表映射、跨端变更、契约基线 | [跨端契约](references/contract.md) | 比对范围、检查码与变化记录 |
 | 运行检查、备份恢复、规范快搜、生成项目规则、维护 Skill | [执行指南](references/execution.md) | 命令、退出码、写入与回归边界 |
 | 解释器、权限、依赖故障、执行降级 | [环境指南](references/setup-guide.md) | Python 与工作区要求 |

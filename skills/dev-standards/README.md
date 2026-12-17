@@ -2,7 +2,7 @@
 
 团队开发规范约束。一套文件，多个 AI 编程平台通用。
 
-当前版本 **2.1.0**（`python "<skill>/scripts/check.py" --where` 可查）。
+当前版本 **2.2.0**（`python "<skill>/scripts/check.py" --where` 可查）。
 
 规范细则在 `references/` 下按需加载。这里只讲怎么装、怎么接、怎么用。
 
@@ -12,7 +12,9 @@ SKILL.md 是唯一能力路由，按任务加载 references，再用 scripts 做
 
 ## 前端初步规范
 
-读取 `references/frontend-presentation.md`：使用 Buildless HTML/CSS/原生 JavaScript ES Modules + Web Awesome；按页面组织 html/js/css/dependency/images，index 为母版目录，共享资源集中到 index/dependency。母版为顶部栏＋侧边菜单＋同源 iframe，向子页注入 SDK/CSS 并同步全局变化。支持 zh-Hans、zh-Hant、en、ar 与 RTL，语言优先级 URL locale > Cookie locale > Accept-Language。日期时间双向毫秒整数，客户端当前时区显示 YYYY-MM-DD HH:mm:ss。规范不附带 Demo，SDK 已提供可复用实现及独立浏览器测试入口，不从历史要求推导视觉或交互约束。
+读取 `references/frontend-presentation.md` 的 F1–F7：保留页面级 html/js/css/dependency/images 资源归属；页面和静态资源统一产品前缀；母版＋同源 iframe 通过统一 SDK 协调。共享目录以 i18n/themes/motions/fonts/interactions 分别管理可选资源包，使用清单、版本、白名单、加载确认和失败回退，不规定具体 UI 或资源数量。语言优先级 URL locale > 产品路径 Cookie locale > Accept-Language > 项目默认值，支持列表由项目声明。新建前端按 F1 二选一：A 为 React + Vite + Tailwind CSS + shadcn/ui；B 为浏览器可直接执行的 HTML / ES Modules + Tailwind CSS + Web Awesome 或 Shoelace + Alpine.js 或 Preact + HTM。B 生产使用预生成静态 CSS，Play CDN 仅供开发。目录树的 `index/html/index.html` 为 B 的源码入口，不强制 A 使用。时间继续按 time-money.md 的毫秒契约执行。
+
+随包 bridge.js 是四语言最小同源协议，不支持资源包选择同步或完整语言协商；项目须扩展协议和测试或采用已验证 SDK，不能将规范落盘当作功能完成。当前检查器不自动验证新增前端契约。
 
 旧前端规范按原相对路径封存到工作区 `.workbuddy/archive/frontend-reset-20261130/dev-standards/`，不参与现行加载。新规范不自动恢复旧历史决策；跨端契约范围继续有效。
 
@@ -31,7 +33,7 @@ dev-standards/
 │   ├── database-index-sql.md     索引 I1-I11、SQL Q1-Q14
 │   ├── config-middleware.md      中间件连接配置 C1-C6、环境变量、数据源命名
 │   ├── time-money.md             时间与金额的存储、传输、运算与单位契约
-│   ├── frontend-presentation.md  Buildless、页面目录、Web Awesome、SDK 注入、locale/RTL 与时间
+│   ├── frontend-presentation.md  产品路径、页面目录、iframe/SDK、资源包、locale/RTL 与时间
 │   ├── contract.md               跨端契约：两条可校验的边、检查码、记录规范
 │   ├── lang-{java,go,node,python}.md   四种语言的落地写法
 │   ├── execution.md              检查、快搜、备份恢复、项目接入与维护
@@ -206,9 +208,9 @@ python -B "<skill>/tests/run.py"
 python -B "<skill>/tests/mutation.py"
 ```
 
-最近执行：22 项回归通过；其中全部 27 条活动规则均有违规、合规、行级豁免三类矩阵（81个子场景），另含四语言路由、CF01/03/05、快照损坏拒绝、备份预演与实际恢复、全部接入目标和幂等性。6 个定向内存变异全部被测试检出。
+v2.2.0 本次执行：23 项隔离回归通过（含前端文档契约一致性检查，不是新增功能的浏览器验收）；其中全部 27 条活动规则均有违规、合规、行级豁免三类矩阵（81个子场景），另含四语言路由、CF01/03/05、快照损坏拒绝、备份预演与实际恢复、全部接入目标和幂等性。6 个定向内存变异全部被测试检出。
 
-新增可复用 `assets/communication/bridge.js`；API、白名单、协议与超时见前端 F4。启动 `python -B "<skill>/tests/browser_server.py"` 后，在浏览器访问 http://127.0.0.1:8766/ 点击运行验收。该入口仅服务回环测试，不是业务 Demo。实际浏览器 12 项通过，覆盖注入、就绪前更新、RTL、事件与状态白名单、来源拒绝、刷新恢复、语言优先级、日期与夏令时、资源失败和 CSP 阻断。
+新增可复用 `assets/communication/bridge.js`；API、白名单、协议与超时见前端 F4。启动 `python -B "<skill>/tests/browser_server.py"` 后，在浏览器访问 http://127.0.0.1:8766/ 点击运行验收。该入口仅服务回环测试，不是业务 Demo。历史浏览器记录为 12 项通过，仅覆盖当时最小 SDK；本次 v2.2.0 未重新运行浏览器，不据此证明新增产品前缀、资源包与语言协商契约。
 
 以上不是历史测试全量恢复，不承诺穷尽全部输入。Python 3.7 只做语法模式验证，未实机运行；跨系统兼容及独立模型批量自动触发率不在现有环境证据内。当前平台没有独立模型评测调用接口，不能将人工场景判断或关键词匹配包装成模型触发率。测试运行创建临时文件并启动 Python 子进程；变异只在内存替换函数，不改源码。
 

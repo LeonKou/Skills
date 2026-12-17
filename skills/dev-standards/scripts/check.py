@@ -28,7 +28,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SKILL_DIR = HERE.parent
 RULES_PATH = HERE / "rules.json"
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 
 SKIP_DIRS = {
     ".git", ".hg", ".svn", "node_modules", "dist", "build", "out",

@@ -16,16 +16,17 @@
       "id": "workspace-permission", "type": "permission", "required": true, "auth_type": "none",
       "capabilities": ["项目文件写入与恢复"],
       "checks": [{"id": "workspace-directory", "type": "file", "required": true, "path": "."}],
-      "setup": {"official_home_url": "https://docs.python.org/3/", "official_docs_url": "https://docs.python.org/3/library/os.html", "steps": ["由用户指定项目根并授权具体文件", "只读检查访问权限和路径链，不通过试写验证"], "verify": "权限静态观察仅供参考；真实写入仍可失败", "security": "拒绝项目外、规则来源、链接和重解析点；不要求管理员权限", "verified_at": "2026-11-02", "applies_to_version": "dev-standards 2.1.0；只读权限观察不替代真实写入核验；前端依赖按 target_frontend_requirements 条件启用"},
+      "setup": {"official_home_url": "https://docs.python.org/3/", "official_docs_url": "https://docs.python.org/3/library/os.html", "steps": ["由用户指定项目根并授权具体文件", "只读检查访问权限和路径链，不通过试写验证"], "verify": "权限静态观察仅供参考；真实写入仍可失败", "security": "拒绝项目外、规则来源、链接和重解析点；不要求管理员权限", "verified_at": "2026-11-02", "applies_to_version": "dev-standards 2.2.0；只读权限观察不替代真实写入核验；前端依赖按 target_frontend_requirements 条件启用"},
       "degradation": [{"capability": "项目文件写入与恢复", "trigger": "权限不足或写入边界不安全", "fallback": "只输出计划和待用户处理事项", "user_input": "选择普通工作区并确认权限", "limitations": "不能通过提权或修改外部配置规避", "evidence_label": "未验证", "recovery": "由用户修正工作区权限后重新检查", "stop_condition": "边界不安全即停止，不部分绕过"}]
     }
   ],
   "target_frontend_requirements": {
     "scope": "仅开发或验收目标前端时启用；规范阅读与Python检查不依赖浏览器或Node",
-    "build": "Buildless HTML/CSS/原生JavaScript ES Modules，无业务打包步骤",
-    "browser": "支持ES Modules、Web Components及同源iframe的现代浏览器；须实际交互验收",
-    "http": "HTTP静态服务，禁止使用file协议作为验收依据",
-    "components": "固定版本Web Awesome dist-cdn发行资源；按原目录自托管，核对许可及资源完整性",
+    "build": "新建前端按 F1 二选一：React/Vite/Tailwind/shadcn 编译，或浏览器直接执行且生产使用预生成 Tailwind CSS；两方案均保留资源归属和交付路径映射",
+    "browser": "支持项目技术与同源iframe的浏览器；须实际交互验收",
+    "http": "HTTP(S)服务与产品前缀路由；禁止以file协议验收",
+    "resources": "i18n/themes/motions/fonts/interactions分类清单、版本、白名单、加载确认与失败回退",
+    "sdk": "随包bridge.js仅实现四语言最小同源通信；资源包同步与完整协商须另行实现验证",
     "locale": "服务端或前置层提供Accept-Language；缺失时明确降级；默认语言由项目显式配置",
     "date_only": "项目显式声明日期锚点；未声明拒绝进行有歧义的日期转换",
     "degradation": "缺浏览器、HTTP或发行资源时只做静态核对，不声称前端交互验收通过"

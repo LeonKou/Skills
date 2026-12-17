@@ -30,7 +30,7 @@
 
 ## 交付前必须跑
 
-前端按 `{SKILL_DIR}/references/frontend-presentation.md` 执行：Buildless HTML/CSS/原生 JavaScript ES Modules + Web Awesome；按页面组织 html/js/css/dependency/images，index 为母版与共享资源目录；顶部栏＋侧边菜单＋同源 iframe，通过 SDK/CSS 注入与标准通信及时同步。至少支持 zh-Hans、zh-Hant、en、ar 与 RTL，URL locale > Cookie locale > Accept-Language。日期时间双向毫秒，客户端当前时区显示 YYYY-MM-DD HH:mm:ss。不得恢复旧前端要求。前端 URL 契约检查继续保留。
+前端按 `{SKILL_DIR}/references/frontend-presentation.md` 的 F1–F7 执行：保留页面级 html/js/css/dependency/images 归属；统一产品页面前缀、母版＋同源 iframe 及通信 SDK；集中管理语言、主题、动效、字体、交互资源包。语言采用 URL locale > 产品路径 Cookie locale > Accept-Language > 项目默认值。时间遵循 time-money.md。新建前端按 F1 选择编译或免编译方案，不指定具体 UI；资源包同步须验证 SDK 能力，不把最小随包实现当作完整实现。前端 URL 契约检查继续保留。
 
 **第一道门：单文件合规**（路由写法、DDL 类型、字段命名、中间件连接配置等）
 

@@ -2,7 +2,7 @@
 
 **这份管什么**：把主规范（路由、响应、数据库）翻译成 Node.js 服务端的实际写法。
 **何时读**：确认存在 Node.js 服务端代码、依赖或启动入口时，与主规范一起加载；仅浏览器 JS 或前端工具用 `package.json` 不触发。
-**不覆盖主规范**：判定标准仍以 `api-routing.md`、`api-response.md`、`database-*.md` 为准。本文件的免编译与 Express 建议仅适用于 Node.js 服务端，不限定前端业务编译策略；前端遵循 `frontend-presentation.md` 的 Buildless + Web Awesome 方案。
+**不覆盖主规范**：判定标准仍以 `api-routing.md`、`api-response.md`、`database-*.md` 为准。本文件的免编译与 Express 建议仅适用于 Node.js 服务端，不限定前端业务编译策略；前端遵循 `frontend-presentation.md` 的工程与通信契约，新建项目按前端规范的 F1 二选一。
 
 ## 零、免编译优先
 

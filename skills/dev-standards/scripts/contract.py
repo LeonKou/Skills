@@ -40,7 +40,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SKILL_DIR = HERE.parent
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 
 STORE = ".dev-standards"
 SNAPSHOT_NAME = "contract.json"

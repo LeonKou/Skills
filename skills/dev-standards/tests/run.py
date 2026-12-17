@@ -115,6 +115,25 @@ class Regression(unittest.TestCase):
         self.assertEqual(links, expected)
         self.assertTrue(all((root / p).is_file() for p in links))
 
+    def test_frontend_contract_documentation(self):
+        root = SCRIPTS.parent
+        text = (root / 'references/frontend-presentation.md').read_text(encoding='utf-8')
+        for required in ('/{product}/', 'basePath', 'html/js/css/dependency/images',
+                         'manifest.json', 'schemaVersion', 'defaultId', 'entries',
+                         'i18n', 'themes', 'motions', 'fonts', 'interactions',
+                         'Accept-Language', 'q=0', 'Cookie', 'locale',
+                         'origin', 'source', 'revision', '实现边界', 'T6'):
+            with self.subTest(required=required):
+                self.assertIn(required, text)
+        # 文档一致性检查，不冒充浏览器或语言协商功能测试。
+        for rel in ('SKILL.md', 'AGENTS.md', 'README.md', 'references/setup-guide.md',
+                    'references/lang-node.md', 'skill-dependencies.json'):
+            content = (root / rel).read_text(encoding='utf-8')
+            self.assertNotIn('Buildless', content, rel)
+        for required in ('React + Vite + Tailwind CSS + shadcn/ui', 'Web Awesome 或 Shoelace',
+                         'Alpine.js', 'Preact + HTM', 'Play CDN 仅供', '不强制手写该文件'):
+            self.assertIn(required, text)
+
     def test_rule_schema(self):
         cfg = json.loads((SCRIPTS / "rules.json").read_text(encoding="utf-8"))
         self.assertTrue(check.validate_rules(cfg))
