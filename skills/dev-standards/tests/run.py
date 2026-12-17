@@ -134,6 +134,57 @@ class Regression(unittest.TestCase):
                          'Alpine.js', 'Preact + HTM', 'Play CDN 仅供', '不强制手写该文件'):
             self.assertIn(required, text)
 
+    def test_skill_updater(self):
+        import io
+        from zipfile import ZipFile
+        import update
+        commit = 'a' * 40
+        prefix = 'Skills-%s/%s/' % (commit, update.SKILL_PATH)
+        def entry(ver):
+            return ('---\nname: dev-standards\nversion: %s\n---\n' % ver).encode()
+        def archive(ver, extra=None):
+            buf = io.BytesIO()
+            with ZipFile(buf, 'w') as z:
+                z.writestr(prefix + 'SKILL.md', entry(ver))
+                for rel in ('AGENTS.md', 'references/execution.md', 'scripts/check.py', 'scripts/rules.json'):
+                    z.writestr(prefix + rel, 'test')
+                if extra:
+                    z.writestr(prefix + extra, 'test')
+            return buf.getvalue()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / 'dev-standards'
+            root.mkdir()
+            (root / 'SKILL.md').write_bytes(entry('2.2.0'))
+            with mock.patch.object(update, 'remote_version', return_value=(commit, '2.2.0')), mock.patch.object(update, 'fetch') as fetch:
+                self.assertEqual(update.refresh(root)['status'], 'current')
+                fetch.assert_not_called()
+            with mock.patch.object(update, 'remote_version', return_value=(commit, '2.3.0')), mock.patch.object(update, 'fetch') as fetch:
+                self.assertEqual(update.refresh(root, check_only=True)['status'], 'different')
+                fetch.assert_not_called()
+                for bad in (archive('2.4.0'), archive('2.3.0', '../escape')):
+                    fetch.return_value = bad
+                    with self.assertRaises(ValueError):
+                        update.refresh(root)
+                    self.assertEqual(update.installed_version(root), '2.2.0')
+                fetch.return_value = archive('2.3.0')
+                (root.parent / '.git').mkdir()
+                with self.assertRaisesRegex(ValueError, 'Git'):
+                    update.refresh(root)
+                (root.parent / '.git').rmdir()
+                original_rename = Path.rename
+                def fail_install(src, dest):
+                    if src.parent.name.startswith('.dev-standards-stage-'):
+                        raise OSError('simulated installation failure')
+                    return original_rename(src, dest)
+                with mock.patch.object(Path, 'rename', fail_install):
+                    with self.assertRaisesRegex(OSError, 'simulated'):
+                        update.refresh(root)
+                self.assertEqual(update.installed_version(root), '2.2.0')
+                result = update.refresh(root)
+                self.assertEqual(result['status'], 'updated')
+                self.assertEqual(update.installed_version(root), '2.3.0')
+                self.assertEqual(update.installed_version(Path(result['backup'])), '2.2.0')
+
     def test_rule_schema(self):
         cfg = json.loads((SCRIPTS / "rules.json").read_text(encoding="utf-8"))
         self.assertTrue(check.validate_rules(cfg))

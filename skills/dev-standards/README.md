@@ -2,7 +2,7 @@
 
 团队开发规范约束。一套文件，多个 AI 编程平台通用。
 
-当前版本 **2.2.0**（`python "<skill>/scripts/check.py" --where` 可查）。
+当前版本 **2.3.0**（`python "<skill>/scripts/check.py" --where` 可查）。
 
 规范细则在 `references/` 下按需加载。这里只讲怎么装、怎么接、怎么用。
 
@@ -40,6 +40,7 @@ dev-standards/
 │   ├── setup-guide.md            环境要求、权限与降级
 │   └── decisions.md              活动决策、取舍与旧前端规范撤销记录
 ├── scripts/
+│   ├── update.py         手动检查版本并更新安装包（显式触发）
 │   ├── search.py         只读规范快搜（定位不替代必读约束）
 │   ├── check.py          单文件合规检查（纯标准库，退出码 0/1/2）
 │   ├── contract.py       跨端契约抽取与一致性校验
@@ -80,6 +81,10 @@ dev-standards/
 | WorkBuddy | `~/.workbuddy/skills/dev-standards/` | `.workbuddy/skills/dev-standards/` |
 
 平台是否支持 `SKILL.md` 自动发现取决于版本。即使不支持，也可把 `AGENTS.md` 交给它读，得到路由规则。
+
+### 检查更新
+
+手动安装 v2.3.0 或更新版本后，对助手说“检查 dev-standards 更新”，或从技能目录之外运行 `python -B "<skill>/scripts/update.py"`。脚本比较 GitHub `LeonKou/Skills` 的 `main` 与本地 `SKILL.md` 顶部 `version`；不同则备份并替换手动安装包，仅查询加 `--check-only`。同版本不更新，维护者发布新内容时须同步提升 `version`。源码仓库和市场安装包走原渠道；已有版本若没有此脚本，首次需手动更新到含脚本的版本。详见 `references/execution.md`。
 
 ### 全局装还是项目内装
 
@@ -208,7 +213,7 @@ python -B "<skill>/tests/run.py"
 python -B "<skill>/tests/mutation.py"
 ```
 
-v2.2.0 本次执行：23 项隔离回归通过（含前端文档契约一致性检查，不是新增功能的浏览器验收）；其中全部 27 条活动规则均有违规、合规、行级豁免三类矩阵（81个子场景），另含四语言路由、CF01/03/05、快照损坏拒绝、备份预演与实际恢复、全部接入目标和幂等性。6 个定向内存变异全部被测试检出。
+v2.3.0 本次执行：24 项隔离回归通过（含前端文档契约一致性与模拟技能更新，不是浏览器验收）；其中全部 27 条活动规则均有违规、合规、行级豁免三类矩阵（81个子场景），另含四语言路由、CF01/03/05、快照损坏拒绝、备份预演与实际恢复、全部接入目标和幂等性。6 个定向内存变异全部被测试检出。
 
 新增可复用 `assets/communication/bridge.js`；API、白名单、协议与超时见前端 F4。启动 `python -B "<skill>/tests/browser_server.py"` 后，在浏览器访问 http://127.0.0.1:8766/ 点击运行验收。该入口仅服务回环测试，不是业务 Demo。历史浏览器记录为 12 项通过，仅覆盖当时最小 SDK；本次 v2.2.0 未重新运行浏览器，不据此证明新增产品前缀、资源包与语言协商契约。
 

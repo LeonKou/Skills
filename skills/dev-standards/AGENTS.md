@@ -28,6 +28,8 @@
 
 语言文件只在确认了语言之后加载，且一次只加载当前在改的那一种。
 
+用户明确要求检查 dev-standards 更新时，按 `{SKILL_DIR}/references/execution.md` 的手动更新小节处理；与普通开发门禁分开，不后台联网。
+
 ## 交付前必须跑
 
 前端按 `{SKILL_DIR}/references/frontend-presentation.md` 的 F1–F7 执行：保留页面级 html/js/css/dependency/images 归属；统一产品页面前缀、母版＋同源 iframe 及通信 SDK；集中管理语言、主题、动效、字体、交互资源包。语言采用 URL locale > 产品路径 Cookie locale > Accept-Language > 项目默认值。时间遵循 time-money.md。新建前端按 F1 选择编译或免编译方案，不指定具体 UI；资源包同步须验证 SDK 能力，不把最小随包实现当作完整实现。前端 URL 契约检查继续保留。
