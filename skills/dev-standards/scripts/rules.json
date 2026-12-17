@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "2.3.1",
   "about": "dev-standards 门禁规则表。正则规则在本文件配置；新增 custom 行为需同步 check.py 与测试。level=error 会阻断（退出码 1），level=info 只提示。行尾写 dev-standards:ignore 可豁免当前行或下一行；豁免理由须登记，报告不代表该规则已验证。",
   "rules": [
     {"id": "API05", "level": "error", "types": ["api"], "desc": "匿名路由必须使用anonymous", "doc": "references/api-routing.md R6", "check": {"kind": "custom", "fn": "api_path", "mode": "anonymous"}},

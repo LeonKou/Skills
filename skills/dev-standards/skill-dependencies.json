@@ -16,7 +16,7 @@
       "id": "workspace-permission", "type": "permission", "required": true, "auth_type": "none",
       "capabilities": ["项目文件写入与恢复"],
       "checks": [{"id": "workspace-directory", "type": "file", "required": true, "path": "."}],
-      "setup": {"official_home_url": "https://docs.python.org/3/", "official_docs_url": "https://docs.python.org/3/library/os.html", "steps": ["由用户指定项目根并授权具体文件", "只读检查访问权限和路径链，不通过试写验证"], "verify": "权限静态观察仅供参考；真实写入仍可失败", "security": "拒绝项目外、规则来源、链接和重解析点；不要求管理员权限", "verified_at": "2026-11-02", "applies_to_version": "dev-standards 2.3.0；只读权限观察不替代真实写入核验；前端依赖按 target_frontend_requirements 条件启用"},
+      "setup": {"official_home_url": "https://docs.python.org/3/", "official_docs_url": "https://docs.python.org/3/library/os.html", "steps": ["由用户指定项目根并授权具体文件", "只读检查访问权限和路径链，不通过试写验证"], "verify": "权限静态观察仅供参考；真实写入仍可失败", "security": "拒绝项目外、规则来源、链接和重解析点；不要求管理员权限", "verified_at": "2026-11-02", "applies_to_version": "dev-standards 2.3.1；只读权限观察不替代真实写入核验；前端依赖按 target_frontend_requirements 条件启用"},
       "degradation": [{"capability": "项目文件写入与恢复", "trigger": "权限不足或写入边界不安全", "fallback": "只输出计划和待用户处理事项", "user_input": "选择普通工作区并确认权限", "limitations": "不能通过提权或修改外部配置规避", "evidence_label": "未验证", "recovery": "由用户修正工作区权限后重新检查", "stop_condition": "边界不安全即停止，不部分绕过"}]
     }
   ],

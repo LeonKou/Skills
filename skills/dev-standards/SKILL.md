@@ -1,6 +1,6 @@
 ---
 name: dev-standards
-version: 2.3.0
+version: 2.3.1
 agent_created: true
 description: 团队开发规范的生成约束与合规审查。用于新增、修改或审查 HTTP 路由、响应和分页，数据库表字段、索引与 SQL，中间件环境变量，日期时间与金额契约，以及前后端 URL、实体与表结构对齐。前端任务覆盖产品路径前缀、页面级目录、母版与同源 iframe、通信 SDK、语言/主题/动效/字体/交互资源包、多语言 locale 与 RTL，新建前端按 F1 二选一，不指定 UI 风格；后端支持 Java、Go、Node.js、Python。用户即使未说“规范”，涉及上述设计或代码改动也应使用。也用于用户明确要求检查 dev-standards 更新；不用于纯概念问答、通用算法、性能压测或部署运维。
 ---

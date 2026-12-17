@@ -2,7 +2,7 @@
 
 团队开发规范约束。一套文件，多个 AI 编程平台通用。
 
-当前版本 **2.3.0**（`python "<skill>/scripts/check.py" --where` 可查）。
+当前版本 **2.3.1**（`python "<skill>/scripts/check.py" --where` 可查）。
 
 规范细则在 `references/` 下按需加载。这里只讲怎么装、怎么接、怎么用。
 

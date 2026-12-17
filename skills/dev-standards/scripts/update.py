@@ -50,7 +50,9 @@ def version_of(data):
 
 
 def remote_version():
-    metadata = json.loads(fetch("https://api.github.com/repos/%s/commits/main" % REPO, 1024 * 1024))
+    # A cached branch head can otherwise look like a legitimate older release.
+    url = "https://api.github.com/repos/%s/commits/main?check=%s" % (REPO, uuid.uuid4().hex)
+    metadata = json.loads(fetch(url, 1024 * 1024))
     commit = metadata.get("sha") if isinstance(metadata, dict) else None
     if not isinstance(commit, str) or not SHA.fullmatch(commit):
         raise ValueError("无法识别远端提交")
